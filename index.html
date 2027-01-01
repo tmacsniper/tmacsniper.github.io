@@ -1,98 +1,94 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>你好，世界！ · tmacsniper</title>
+<title>你好，世界 · tmacsniper</title>
+<meta name="description" content="我是 tmacsniper。欢迎来到我的个人小站，在湖边的樱花树下坐一会儿。">
+<link rel="canonical" href="https://tmacsniper.github.io/">
+<meta property="og:title" content="你好，世界 · tmacsniper">
+<meta property="og:image" content="https://tmacsniper.github.io/sakura.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tmacsniper.github.io/">
+<link rel="icon" href="flower.svg">
+<link rel="preload" href="title.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-body{margin:0;background:#91d2ff;color:#153251;font:16px system-ui,"Microsoft YaHei",sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
-header,footer{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}
-header{top:5%;font:bold 20px monospace}
-a,button{color:inherit;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
-button,main a{cursor:pointer;background:#fffcef;color:#19334d;font:700 16px system-ui;padding:12px 22px;border:2px solid #19334d;border-radius:12px;box-shadow:0 4px #19334d;transition:transform .15s}
-button:hover,main a:hover{transform:translateY(-3px)}
-button{border-radius:50%;padding:9px;box-shadow:0 2px #19334d}
-main{position:absolute;top:34%;transform:translateY(-50%);width:100%;text-align:center}
-h1{font-size:clamp(39px,6vw,86px);letter-spacing:.04em;margin:0;font-weight:900;text-shadow:0 4px #ffffff66;padding-left:.8em}
-main p{font-size:clamp(16px,1.4vw,21px);letter-spacing:.05em;margin:14px 0 30px}
-footer{bottom:4%;color:#fffde4;text-shadow:1px 2px 2px #143746;font:600 14px monospace}
-.night{color:#fff5d9;background:#172445}.night h1{text-shadow:0 4px #16284c}
-@media(max-height:530px){main{top:36%}main p{margin:4px 0 10px}h1{font-size:34px}header{font-size:0}}
+@font-face{font-family:Ink;src:url(title.ttf);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#dceeff;color:#182e47;font:16px/1.55 system-ui,sans-serif;--edge:6vw;--ease:cubic-bezier(.22,.9,.32,1)}
+div.scene,canvas,div.scene span,div.scene:after,main{position:fixed;inset:0;width:100%;height:100%}
+div.scene span{background:center / cover no-repeat url(sakura.webp);background-position:60% 60%}
+div.scene:after{content:"";background:linear-gradient(transparent 80%,#10263cc7),radial-gradient(ellipse 44% 33% at 22% 45%,#fffdf69e,transparent)}
+canvas{pointer-events:none}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+header{top:5vh}footer{bottom:4vh;color:white;text-shadow:0 1px 5px #102442;font:15px Georgia,serif;letter-spacing:.06em}
+.brand,button,a,.tools,footer span{display:inline-flex;align-items:center;gap:12px}
+.brand{font:600 clamp(21px,1.8vw,32px) Georgia,serif;letter-spacing:-.035em}
+.brand img{width:1.48em;height:auto}
+a,button{justify-content:center;cursor:pointer;border:0;border-radius:50px;font:500 16px system-ui;color:inherit;background:none;transition:transform .4s var(--ease),box-shadow .4s;text-decoration:none}
+.tools button{width:46px;height:46px;background:#fffffff0;color:#182e47;box-shadow:0 2px 16px #64304419}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+article{position:absolute;left:10%;top:44%;transform:translateY(-50%)}
+h1{font:400 min(7.65vw,14vh)/1.15 Ink,KaiTi,serif;margin:0 0 0 -.04em;letter-spacing:-.045em;display:flex;align-items:center}
+h1 span{width:.55em}i{font:600 .145em/1.1 KaiTi,serif;letter-spacing:0;writing-mode:vertical-rl;color:#ba3549;border:.11em solid;border-radius:.22em;padding:.24em .13em;margin:.3em 0 0 .8em;transform:rotate(5deg)}
+p{font:500 clamp(17px,1.4vw,23px)/1.6 Georgia,"Songti SC",SimSun,serif;letter-spacing:.055em;margin:1em 0 1.75em}
+article a{padding:0 24px;height:52px;background:#192f48;color:white;box-shadow:0 6px 22px #16355220}
+a svg:first-child{fill:currentColor;stroke:none}a svg:last-child{width:17px;margin-left:8px;transition:transform .4s var(--ease)}
+:focus-visible{outline:3px solid #b32c56;outline-offset:5px}
+@media(hover:hover){button:hover,a:hover{transform:translateY(-3px)}a:hover svg:last-child{transform:translate(3px,-3px)}}
+button:active,a:active{transform:scale(.94)}
+#gust{color:white;text-shadow:inherit;font-size:14px;min-height:44px}
+#gust svg{filter:drop-shadow(0 1px 2px #162d46)}
+.night div.scene span{filter:brightness(.59) saturate(.78)}
+.night div.scene:after{background:linear-gradient(#102455dc,#35245485 54%,#10244188)}
+.night{color:#fffaf4}.night article a{background:#fffaf4;color:#182e47}
+.night i{color:#ffbbc3}
+@media(max-aspect-ratio: 7/5){div.scene span{background-position:68% 55%}article{left:7%}div.scene:after{background:linear-gradient(transparent 80%,#10263ccc),radial-gradient(ellipse 52% 38% at 24% 43%,#fffdf6ed,#fffefa80 60%,transparent)}}
+@media(max-aspect-ratio:1/1){
+ div.scene span{background-size:100% 100%}article{top:24%;left:0;width:100%;text-align:center}h1{font-size:min(15vw,10vh);justify-content:center}i{font-size:.2em}
+ p{font-size:clamp(15px,4vw,20px);margin:.7em 0 1.2em;letter-spacing:.02em}
+ article a{height:46px;font-size:15px;padding:0 20px}
+ header{top:3vh}.tools{gap:8px}.tools button{width:44px;height:44px}
+ footer{bottom:2vh;font-size:13px}#gust{font-size:13px;gap:6px}
+}
+@media(max-height:540px){header{top:2vh}footer{bottom:1vh}p{margin:.3em 0 .65em;font-size:15px}article a{height:44px}article{top:46%}h1{font-size:min(8vw,12vh)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-aspect-ratio:1/1) and (max-height:720px){
+ article{top:max(26%,150px)}
+ p{margin:.35em 0 .7em}
+}
+@media(max-aspect-ratio:1/1) and (max-height:540px){article{top:78px;transform:none}h1{font-size:9vh}}
+@media(min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/5){div.scene span{background-size:100% 100%}}
+@media(max-aspect-ratio:1/1){div.scene span{background-image:url(portrait.webp)}body:not(.night) div.scene:after{background:linear-gradient(transparent 81%,#10263cca)}}
 </style>
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="我是 tmacsniper。来湖畔坐坐，吹一阵风，看樱花落下。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tmacsniper","url":"https://tmacsniper.github.io/"}</script>
+</head>
+<body>
+<div class="scene" role="img" aria-label="春日湖畔，一棵盛开的樱花树下有一张面向远山的长椅"><span></span></div>
 <canvas aria-hidden="true"></canvas>
-<header><a href="./" aria-label="tmacsniper 首页"><svg width="36" height="32" viewBox="0 0 18 16" shape-rendering="crispEdges"><path fill="#19334d" d="M1 8h2V6h2V4h2V2h4v2h2v2h2v2h2v2h-2v5H3v-5H1z"/><path fill="#ff845f" d="M4 8V7h2V5h2V4h2v1h2v2h2v1z"/><path fill="#fff5cb" d="M5 9h8v5h-3v-4H8v4H5z"/></svg>tmacsniper</a>
-<button aria-label="切换昼夜"><svg width="22" height="22" viewBox="0 0 24 24" fill="#284369"><path d="M11 2a10 10 0 1 0 11 11A9 9 0 0 1 11 2"/></svg></button></header>
-<main><h1>你好，世界！</h1><p>我是 tmacsniper，欢迎来到我的小站。</p>
-<a href="https://github.com/tmacsniper"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.6.2-3.2 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.3 2.9.2 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.7-2.9 5.7-5.6 6 .5.4.9 1.2.9 2.4v3c0 .3.2.7.8.6A12 12 0 0 0 12 .5"/></svg>我的 GitHub ↗</a></main>
-<footer><span>© <span id="year"></span> tmacsniper</span><time></time></footer>
-<script>
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-let night=false
-function draw(){
- const h=300,w=Math.round(innerWidth*h/innerHeight)
- canvas.width=w;canvas.height=h
- let seed=42
- const rand=()=> (seed=seed*16807%2147483647)/2147483647
- function rect(x,y,a,b,c){ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(a),Math.ceil(b))}
- function gradient(y,end,a,b){
-  let g=ctx.createLinearGradient(0,y,0,end)
-  g.addColorStop(0,a);g.addColorStop(1,b);rect(0,y,w,end-y,g)
- }
- gradient(0,212,night?'#101942':'#67bdfa',night?'#a67dac':'#fff7cb')
- if(night)for(let i=0;i<w/2;i++)rect(rand()*w,rand()*170,1,1,'#fff9')
- for(let [x,y,s] of [[.06,85,1],[.88,64,.65],[.98,122,1.1],[.19,139,.55],[.68,151,.32]]){
-  for(let i=-35;i<35;i++){
-   let b=Math.max(0,35-Math.abs(i))*(.48+.24*Math.sin(i*.24))+rand()*2
-   rect(x*w+i*s,y-b*s,s,Math.ceil(b*s),night?'#686692':'#fffef1')
-   rect(x*w+i*s,y,s,rand()*2+2,night?'#575789':'#e5f5ff')
-  }
- }
- for(let j=0;j<3;j++){
-  let noise=0
-  for(let x=0;x<w;x++){
-   noise=noise*.94+rand()*2-1
-   let y=159+j*20+18*Math.cos((x/w-.5)*5+j*.6)+8*Math.sin(x/18+j*2)+noise
-   rect(x,y,1,230-y,(night?['#635b91','#414d7a','#253960']:['#87b9d5','#599bb0','#327b82'])[j])
-  }
- }
- gradient(206,300,night?'#997ca4':'#a8ebf7',night?'#203963':'#389fc7')
- for(let i=0;i<w;i++)rect(rand()*w,206+rand()*65,rand()*10,1,'#ffffff60')
- function tree(x,y,s){
-  rect(x-1,y-s,3,s,'#293849')
-  for(let i=0;i<s*.9;i++){
-   let r=(i*.21+1)*(1-(i%(s/5))/s*2)+rand()*2
-   rect(x-r,y-s+i,r*2,1,night?'#132643':'#145454')
-   rect(x-r,y-s+i,r*.8,1,night?'#25395a':'#26806a')
-  }
- }
- for(let x=0;x<w;x++){
-  let y=249+13*Math.sin(x/w*5-1)+5*Math.sin(x/31)
-  rect(x,y,1,80,night?'#203854':'#47895b')
-  rect(x,y,1,6+rand()*5,night?'#465776':'#98cc58')
-  if(x<w*.15||x>w*.87)if(rand()<.24)tree(x,y,24+rand()*55)
- }
- let x=Math.floor(w*.76),y=Math.floor(249+13*Math.sin(2.8)+5*Math.sin(x/31))
- rect(x-14,y-20,28,20,'#643a39');rect(x-12,y-19,24,18,night?'#98706a':'#ffe4a0')
- rect(x+7,y-35,5,14,'#713b39')
- for(let i=0;i<18;i++)rect(x-i,y-37+i,2*i+1,2,i<15?'#e45435':'#903035')
- rect(x-4,y-13,8,13,'#603434')
- for(let i of [-10,6])rect(x+i,y-13,5,7,night?'#ffde68':'#497389')
- for(let i=0;i<w*2;i++){
-  let a=rand()*w,b=265+rand()*36
-  rect(a,b,2,rand()*6,night?'#142942':'#276950')
-  if(rand()<.25)rect(a,b,2,2,rand()<.5?'#ffcf59':'#fff6dd')
- }
-}
-document.querySelector('button').onclick=function(){
- night=document.body.classList.toggle('night')
- this.innerHTML=night?'<span style="width:22px;line-height:22px;font-size:22px">☀</span>':'<span style="width:22px;line-height:22px;font-size:22px">☾</span>'
- draw()
-}
-function clock(){
- let now=new Date()
- document.querySelector('#year').textContent=now.getFullYear()
- document.querySelector('time').textContent=now.toTimeString().slice(0,8)
-}
-clock();setInterval(clock,1000);draw();addEventListener('resize',draw)
-</script>
-</html>
+<main>
+<header>
+<span class="brand"><img width="44" height="44" src="flower.svg" alt="">tmacsniper</span>
+<div class="tools">
+<button id="motion" aria-label="暂停落樱"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+<button id="theme" aria-label="切换到夜晚"><svg viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z"/></svg></button>
+</div>
+</header>
+<article>
+<h1>你好<span>，</span>世界<i aria-hidden="true">春日</i></h1>
+<p>我是 tmacsniper，欢迎来到我的小站。</p>
+<a href="https://github.com/tmacsniper"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.6.2-3.2 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.3 2.9.2 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.7-2.9 5.7-5.6 6 .5.4.9 1.2.9 2.4v3c0 .3.2.7.8.6A12 12 0 0 0 12 .5"/></svg> GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</article>
+<footer>
+<span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><time></time></span>
+<button id="gust"><svg viewBox="0 0 24 24"><path d="M2 8h9a3 3 0 1 0-3-3M3 12h16a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></svg>吹一阵风</button>
+</footer>
+</main>
+<script src="gsap.min.js"></script>
+<script src="spring.js"></script>
+</body></html>
+
+
+
